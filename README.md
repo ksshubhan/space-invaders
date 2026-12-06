@@ -126,7 +126,7 @@ The original Unity project was lost, so everything here was reconstructed from t
 - **Scripts, PHP and SQL** are the code printed in the write-up.
 - **Scenes, prefabs, UI and animations** are created by `Assets/Editor/SpaceInvadersProjectBuilder.cs`. Screen layouts, font sizes and object positions were measured from the screenshots and the testing video. Values that cannot be seen on screen (for example the ship's speed in maze mode) are estimates.
 - **Sprites**: the maze ship, power pellet and trophy are the original files. The invader-mode sprites (invaders, mystery ship, player ship, bunkers and projectiles) come from the [Zigurous Space Invaders tutorial project](https://github.com/zigurous/unity-space-invaders-tutorial), which the invader mode was built from. That project is published without a licence, and its sprites are redrawn from the 1978 arcade game.
-- **Fonts**: the menus use Upheaval, as the original did. The HUD digits originally used Bit5x3, which is not bundled (see `Assets/Fonts/README.txt`).
+- **Fonts**: the menus use Upheaval and the HUD digits use Bit5x3, as the original did. Credits and licences are in `Assets/Fonts/README.txt`.
 - **Sounds**: the two original sound files are in `Assets/Audio`. None of the printed scripts play them, so they are not attached to anything.
 
 Code that was missing from, or had to differ from, the write-up:

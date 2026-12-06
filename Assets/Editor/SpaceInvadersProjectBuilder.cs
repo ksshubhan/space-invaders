@@ -332,8 +332,7 @@ public static class SpaceInvadersProjectBuilder
             uiFont = inputFont;
         }
 
-        // The original HUD digits used bit5x3.ttf. It is not bundled with the repository; if it
-        // is added to Assets/Fonts it is picked up here, otherwise the menu font is used.
+        // The HUD digits use bit5x3.ttf. If it is missing, the menu font is used instead.
         hudFont = AssetDatabase.LoadAssetAtPath<Font>(FontsDir + "/bit5x3.ttf");
         if (hudFont != null)
         {
