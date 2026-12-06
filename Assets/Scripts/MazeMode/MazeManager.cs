@@ -123,9 +123,6 @@ public sealed class MazeManager : MonoBehaviour
         ztempI.z -= 1;
         maze.MazeInvader.transform.position = ztempI;
 
-        Vector3 ytempI = maze.MazeInvader.transform.position;
-        ytempI.y -= 1;
-        maze.MazeInvader.transform.position = ytempI;
     }
 
     // Respawns the invader 

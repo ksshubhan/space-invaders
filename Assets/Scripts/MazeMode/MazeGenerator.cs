@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.Timeline.Actions;
 using UnityEngine;
 
 public class MazeGenerator : MonoBehaviour
@@ -88,9 +87,6 @@ public class MazeGenerator : MonoBehaviour
         ztempS.z -= 1;
         this.MazeShip.transform.position = ztempS;
         
-        Vector3 ytempS = this.MazeShip.transform.position;
-        ytempS.y -= 1;
-        this.MazeShip.transform.position = ytempS;
 
         InvaderNode = nodes[Random.Range(0, nodes.Count)];
         this.MazeInvader.transform.position = InvaderNode.transform.position;
@@ -99,9 +95,6 @@ public class MazeGenerator : MonoBehaviour
         ztempI.z -= 1;
         this.MazeInvader.transform.position = ztempI;
 
-        Vector3 ytempI = this.MazeInvader.transform.position;
-        ytempI.y -= 1;
-        this.MazeInvader.transform.position = ytempI;
         
         // Used for testing
         // currentPath[0].SetState(NodeState.End);

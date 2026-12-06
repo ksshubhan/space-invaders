@@ -7,7 +7,7 @@ public sealed class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
 
     [SerializeField] private GameObject gameOverUI;
-    [SerializeField] private Text scoreText;
+    public Text scoreText;
     [SerializeField] private Text livesText;
 
     private Player player;

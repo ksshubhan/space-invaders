@@ -30,7 +30,8 @@ public class ScenesManager : MonoBehaviour
         PlayerStatsScreen,
         OptionsScreen,
         StoreScreen,
-        CongratsScreen
+        CongratsScreen,
+        InstructionsScreen
     }
 
     // Loads the specified sreen

@@ -1,0 +1,76 @@
+<mxfile host="app.diagrams.net" modified="2023-08-15T15:45:24.004Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.0.0 Safari/537.36 AVG/115.0.21984.172" etag="_K_SI2QSM81PdAR6iEwC" version="21.6.8" type="device">
+  <diagram name="Page-1" id="y9c9zmhzSryEBaEX-OyT">
+    <mxGraphModel dx="1674" dy="758" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="KXPQotZm9AxPGcUebGbP-1" value="Maze Mode&amp;nbsp;" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="155" y="240" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="KXPQotZm9AxPGcUebGbP-2" value="Normal mode" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="240" width="105" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="KXPQotZm9AxPGcUebGbP-3" value="2 Player mode" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="240" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="KXPQotZm9AxPGcUebGbP-5" value="Register page" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="342.5" y="160" width="105" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="KXPQotZm9AxPGcUebGbP-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="KXPQotZm9AxPGcUebGbP-6" target="KXPQotZm9AxPGcUebGbP-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KXPQotZm9AxPGcUebGbP-13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="KXPQotZm9AxPGcUebGbP-6" target="KXPQotZm9AxPGcUebGbP-2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="210" y="220" />
+              <mxPoint x="73" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KXPQotZm9AxPGcUebGbP-14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="KXPQotZm9AxPGcUebGbP-6" target="KXPQotZm9AxPGcUebGbP-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KXPQotZm9AxPGcUebGbP-6" value="Login page" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="155" y="160" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="KXPQotZm9AxPGcUebGbP-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="KXPQotZm9AxPGcUebGbP-7" target="KXPQotZm9AxPGcUebGbP-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KXPQotZm9AxPGcUebGbP-19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="KXPQotZm9AxPGcUebGbP-7" target="KXPQotZm9AxPGcUebGbP-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KXPQotZm9AxPGcUebGbP-7" value="Highscore page" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="160" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="KXPQotZm9AxPGcUebGbP-8" value="High-score (maze mode) page" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="600" y="240" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="KXPQotZm9AxPGcUebGbP-9" value="High-score (Normal mode) page" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="445" y="240" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="KXPQotZm9AxPGcUebGbP-15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="KXPQotZm9AxPGcUebGbP-11" target="KXPQotZm9AxPGcUebGbP-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KXPQotZm9AxPGcUebGbP-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="KXPQotZm9AxPGcUebGbP-11" target="KXPQotZm9AxPGcUebGbP-7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="396" y="130" />
+              <mxPoint x="575" y="130" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KXPQotZm9AxPGcUebGbP-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="KXPQotZm9AxPGcUebGbP-11" target="KXPQotZm9AxPGcUebGbP-6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="396" y="130" />
+              <mxPoint x="210" y="130" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KXPQotZm9AxPGcUebGbP-11" value="Space Invaders" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="345.5" y="68" width="100" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -7,6 +7,7 @@ public class UIStartMenu : MonoBehaviour
 {
     [SerializeField] Button _startLogin;
     [SerializeField] Button _startRegister;
+    [SerializeField] Button _startInstructions;
 
     void Start()
     {
@@ -33,6 +34,15 @@ public class UIStartMenu : MonoBehaviour
         {
             ButtonNotAssigned("_startRegister");
         }
+
+        if (_startInstructions != null)
+        {
+            _startInstructions.onClick.AddListener(StartInstructions);
+        }
+        else
+        {
+            ButtonNotAssigned("_startInstructions");
+        }
     }
 
     // Loading Login screen 
@@ -45,6 +55,12 @@ public class UIStartMenu : MonoBehaviour
     private void StartRegister()
     {
         ScenesManager.Instance.LoadScene(ScenesManager.Scene.RegisterScreen);
+    }
+
+    // Loading Instructions screen 
+    private void StartInstructions()
+    {
+        ScenesManager.Instance.LoadScene(ScenesManager.Scene.InstructionsScreen);
     }
 
     // Handling case where button is not assigned
