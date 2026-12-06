@@ -33,6 +33,11 @@ public class SceneLoader : MonoBehaviour
         }
     }
 
+    public void TransitionToOptionsScreen()
+    {
+        StartCoroutine(TransitionToScene("OptionsScreen"));
+    }
+
     public void TransitionToCongratsScreen()
     {
         StartCoroutine(TransitionToScene("CongratsScreen"));

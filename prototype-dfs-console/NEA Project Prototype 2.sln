@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.9.34622.214
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NEA Project Prototype 2", "NEA Project Prototype 2.csproj", "{327FA3DB-C458-4AB3-B1D6-00460495CED8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{327FA3DB-C458-4AB3-B1D6-00460495CED8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{327FA3DB-C458-4AB3-B1D6-00460495CED8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{327FA3DB-C458-4AB3-B1D6-00460495CED8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{327FA3DB-C458-4AB3-B1D6-00460495CED8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {AFC2EF7E-8EE8-4148-A672-986A9B6EA4D6}
+	EndGlobalSection
+EndGlobal

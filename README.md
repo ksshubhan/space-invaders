@@ -80,32 +80,70 @@ The Unity client never connects to the database directly. Each action (login, bu
 ## Repository layout
 
 ```
-Assets/Scripts/
-├── Account/        # Registration, login, logout, password hashing, server calls (Web.cs)
-├── InvaderMode/    # Classic mode: invader grid, mystery ship, bunkers, player
-├── MazeMode/       # Maze generation, pathfinding, priority queue, maze player and invader
-├── Store/          # Title store
-├── Leaderboard/
-├── Stats/          # Global and player statistics
-└── UI/             # Menus, pause screen, scene loading
-Server/             # PHP endpoints called by the client
-Database/schema.sql # Table definitions and the store's titles
-docs/design/        # Class diagram, ER diagram and flowcharts (open at app.diagrams.net)
+Assets/
+├── Scripts/            # The game's C# scripts
+│   ├── Account/        # Registration, login, logout, password hashing, server calls (Web.cs)
+│   ├── InvaderMode/    # Classic mode: invader grid, mystery ship, bunkers, player
+│   ├── MazeMode/       # Maze generation, pathfinding, priority queue, maze player and invader
+│   ├── Store/          # Title store
+│   ├── Leaderboard/
+│   ├── Stats/          # Global and player statistics
+│   └── UI/             # Menus, pause screen, scene loading
+├── Editor/             # SpaceInvadersProjectBuilder.cs: generates every scene and prefab
+├── Sprites/  Fonts/  Audio/
+Packages/  ProjectSettings/   # Unity 2021.3.14f1 project files
+Server/                 # PHP endpoints called by the client
+Database/schema.sql     # Table definitions and the store's titles
+docs/design/            # Class diagram, ER diagram, flowcharts and screen designs (open at app.diagrams.net)
 docs/screenshots/
-prototype-2023/     # The first Unity prototype: movement and shooting only
+prototype-2023/         # The first Unity prototype: movement and shooting only
+prototype-dfs-console/  # The first maze prototype: depth-first search in a C# console app
 ```
 
 ## Running it
 
-**Note:** this repository contains the game's scripts, server and database, but not the original Unity scenes, sprites or prefabs, which were lost with the laptop the game was built on. The scripts were recovered from the project write-up. The setup below gets the server and database running. Playing the game also requires rebuilding the scenes in Unity and attaching these scripts.
+The repository root is a Unity project. The scenes, prefabs and animations are not stored as files: they are generated inside Unity by an editor script, because the original ones were lost (see "How the project was rebuilt" below).
+
+**Game**
+
+1. Install Unity **2021.3.14f1** from Unity Hub (any 2021.3 LTS release should work) and open this folder as a project.
+2. When the project has loaded, accept the "Build now" prompt, or choose **Space Invaders > Rebuild Scenes and Prefabs** from the menu bar. This creates `Assets/Scenes`, `Assets/Prefabs` and `Assets/Animations` and adds all 17 scenes to the build settings.
+3. Open `Assets/Scenes/StartScreen.unity` and press Play. The game was designed for a 16:9 view.
+
+**Server and database** (needed for registering, logging in, points, the store and the stats screens)
 
 1. Install [XAMPP](https://www.apachefriends.org/) and start **Apache** and **MySQL** from its control panel.
 2. Open phpMyAdmin at `http://localhost/phpmyadmin`, go to the **SQL** tab and run `Database/schema.sql`. This creates the `spaceinvaders` database, its tables and the five store titles.
 3. Copy the contents of `Server/` into a folder named `SpaceInvaders` inside XAMPP's `htdocs` folder. The client expects the scripts at `http://localhost/SpaceInvaders/`.
 4. The PHP scripts connect with XAMPP's default local account (`root` with no password). If your MySQL setup differs, change `DB_USERNAME` and `DB_PASSWORD` at the top of each script.
-5. Open a Unity 2021.3 project, copy `Assets/Scripts` into its `Assets` folder, and attach the scripts to your scene objects.
 
-A few endpoint names in `Web.cs` differ from the recovered PHP file names (for example `LoginFP5.php` vs `LoginF.php`), and `fetchsaltfromdatabase.php` was not part of the write-up. Rename the files or update the URLs in `Web.cs` so they match.
+Controls: arrow keys (or A and D in invader mode) to move, space bar to shoot, P to pause. In maze mode, hold an arrow key and press space to shoot in that direction.
+
+## How the project was rebuilt
+
+The original Unity project was lost, so everything here was reconstructed from the NEA write-up, its design documents and the testing video:
+
+- **Scripts, PHP and SQL** are the code printed in the write-up.
+- **Scenes, prefabs, UI and animations** are created by `Assets/Editor/SpaceInvadersProjectBuilder.cs`. Screen layouts, font sizes and object positions were measured from the screenshots and the testing video. Values that cannot be seen on screen (for example the ship's speed in maze mode) are estimates.
+- **Sprites**: the maze ship, power pellet and trophy are the original files. The invader-mode sprites (invaders, mystery ship, player ship and bunkers) are new placeholder pixel art, because the originals were recreations of the 1978 arcade sprites and were not kept. To use other sprites, replace the PNG files in `Assets/Sprites` (keeping the file names) and run the rebuild again.
+- **Fonts**: the menus use Upheaval, as the original did. The HUD digits originally used Bit5x3, which is not bundled (see `Assets/Fonts/README.txt`).
+- **Sounds**: the two original sound files are in `Assets/Audio`. None of the printed scripts play them, so they are not attached to anything.
+
+Code that was missing from, or had to differ from, the write-up:
+
+| File | Change |
+| --- | --- |
+| `InvaderMode/GameOver.cs`, `Score.cs`, `Lives.cs` | New. `GameManager` looks these marker components up, but they were not printed. |
+| `Account/PersistentObject.cs` | New. Keeps the `Main` object (and so the logged-in user held by `Web`) alive between scenes. |
+| `UI/SceneLoader.cs` | Added `TransitionToOptionsScreen`, which `WelcomeScreen` calls and the class diagram lists. |
+| `UI/UIStartMenu.cs`, `UI/ScenesManager.cs` | Added the Instructions button and an `InstructionsScreen` scene name; the class diagram lists them but the printed code did not include them. |
+| `InvaderMode/GameManager.cs` | `scoreText` is public, because `Invader.cs` reads it. |
+| `InvaderMode/Invader.cs`, `MazeMode/MazeGenerator.cs` | Removed an unused `using UnityEditor.Timeline.Actions;`, which stops the game from building. |
+| `MazeMode/MazeGenerator.cs`, `MazeMode/MazeManager.cs` | The ship and the invader are placed exactly on their maze cell. The printed code also moved them down by one unit, which depended on how the lost scene was laid out. |
+| `Server/RegisterFP4.php`, `LoginFP5.php`, `fetchsaltfromdatabase.php` | New. `Web.cs` calls these, but they were not printed (the code printed as `RegisterF.php` is a second copy of `checkAllTitlesOwnedF.php`). |
+| `Server/CheckUsernameExistsF.php`, `getPlayerCountF.php` | Copies of `CheckUsernameExists.php` and `getPlayerCount.php` under the names `Web.cs` and `PlayerCountDisplay.cs` call. |
+
+The unfinished two-player mode (`MultiplayerScreen` in `ScenesManager`) has no scene.
 
 ## Known limitations
 
